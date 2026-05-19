@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gh-bg text-gh-text font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  * {
+    @apply border-gh-border;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gh-primary text-gh-bg font-semibold px-5 py-2.5 rounded-lg
+           hover:bg-opacity-90 transition-all duration-200 disabled:opacity-50
+           disabled:cursor-not-allowed focus:outline-none focus:ring-2
+           focus:ring-gh-primary focus:ring-offset-2 focus:ring-offset-gh-bg;
+  }
+
+  .btn-secondary {
+    @apply bg-gh-surface text-gh-text border border-gh-border font-medium px-5 py-2.5
+           rounded-lg hover:border-gh-primary transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-gh-primary focus:ring-offset-2
+           focus:ring-offset-gh-bg;
+  }
+
+  .card {
+    @apply bg-gh-surface border border-gh-border rounded-xl p-6;
+  }
+
+  .input-field {
+    @apply w-full bg-gh-bg border border-gh-border text-gh-text rounded-lg px-4 py-3
+           focus:outline-none focus:border-gh-primary focus:ring-1 focus:ring-gh-primary
+           placeholder:text-gh-muted transition-colors duration-200;
+  }
+
+  .skeleton {
+    @apply bg-gh-surface rounded animate-pulse;
+    background: linear-gradient(90deg, #161b22 25%, #1f2937 50%, #161b22 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-gh-primary to-gh-secondary bg-clip-text text-transparent;
+  }
+}
